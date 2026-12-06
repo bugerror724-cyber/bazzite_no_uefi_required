@@ -75,7 +75,7 @@ echo "Copying overrides of system files..."
 cp -af /src/system_files/overrides/. /
 
 # image-builder needs gcdx64.efi
-dnf install -y grub2-efi-x64-cdboot
+dnf install -y grub2-efi-x64-cdboot grub2-pc grub2-pc-modules
 
 # image-builder expects the EFI directory to be in /boot/efi
 mkdir -p /boot/efi

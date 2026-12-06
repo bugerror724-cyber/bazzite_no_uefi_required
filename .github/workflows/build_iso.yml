@@ -37,7 +37,7 @@ jobs:
       - name: Compute matrix
         id: matrix
         run: |
-          echo "matrix=$(jq -cn --argjson img "$(./build.py images)" '{image_name: $img}')" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(jq -cn --argjson img '["bazzite-nvidia"]' '{image_name: $img}')" >> "$GITHUB_OUTPUT"
 
   build-iso:
     needs: compute-matrix
@@ -149,7 +149,7 @@ jobs:
           sudo du -sh /mnt/podman-storage.img
 
       - name: Build ISOs
-        uses: ublue-os/titanoboa@5c457c3d0518bd17e754be0fd98a60d29d26abb4
+        uses: bugerror724-cyber/titanoboa_legacy@main
         id: build
         with:
           image-ref: localhost/payload:latest
