@@ -174,6 +174,7 @@ jobs:
           cosign-release: 'v2.6.5'
 
       - name: Sign ISO
+        if: false
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_SECRET }}
           ISO_UPLOAD_DIR: ${{ steps.upload-directory.outputs.iso-upload-dir }}
@@ -203,7 +204,7 @@ jobs:
           done
 
       - name: Upload ISOs and Checksum to Job Artifacts
-        if: github.ref_name == 'testing' || github.ref_name == 'unstable'
+        if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ matrix.image_name }}-${{ steps.generate-tag.outputs.tag }}-${{ matrix.major_version}}
@@ -214,7 +215,7 @@ jobs:
           overwrite: true
 
       - name: Upload ISOs and Checksum to R2
-        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+        if: false
         shell: bash
         env:
           RCLONE_CONFIG_R2_TYPE: s3
